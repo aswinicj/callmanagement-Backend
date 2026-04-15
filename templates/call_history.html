@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Call History</title>
+    <style>
+        body { font-family: Arial; background: #f5f7fa; }
+        h2 { text-align: center; }
+
+        table {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .connected { background: green; }
+        .not-answered { background: red; }
+        .followup { background: orange; }
+    </style>
+</head>
+<body>
+
+<h2>📞 Call History</h2>
+
+<table>
+    <tr>
+        <th>Employee</th>
+        <th>Client</th>
+        <th>Date & Time</th>
+        <th>Status</th>
+        <th>Notes</th>
+    </tr>
+
+    {% for call in calls %}
+    <tr>
+        <td>{{ call.user.username }}</td>
+        <td>{{ call.client_name }}</td>
+        <td>{{ call.created_at|date:"d M Y H:i" }}</td>
+        <td>
+            {% if call.status == "Connected" %}
+                <span class="status connected">Connected</span>
+            {% elif call.status == "Not Answered" %}
+                <span class="status not-answered">Not Answered</span>
+            {% else %}
+                <span class="status followup">Follow-up</span>
+            {% endif %}
+        </td>
+        <td>{{ call.notes }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

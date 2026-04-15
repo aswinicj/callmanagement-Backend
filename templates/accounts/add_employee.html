@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .info {
+            background: #e8f5e9;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border-left: 4px solid green;
+        }
+
+        .error {
+            background: #ffebee;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border-left: 4px solid red;
+            color: red;
+        }
+
+        .success {
+            background: #e3f2fd;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border-left: 4px solid blue;
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>➕ Add Employee</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+        <input type="text" name="password" placeholder="password" required>
+
+        <button type="submit">Create Employee</button>
+    </form>
+
+    <!-- ERROR -->
+    {% if error %}
+        <div class="error">
+            ❌ {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- SUCCESS -->
+    {% if success %}
+        <div class="success">
+            ✅ {{ success }}
+        </div>
+    {% endif %}
+
+    <!-- GENERATED LOGIN DETAILS -->
+    {% if username and password %}
+    <div class="info">
+        <p><strong>Username:</strong> {{ username }}</p>
+        <p><strong>Password:</strong> {{ password }}</p>
+        <small>⚠ Save this password (shown only once)</small>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

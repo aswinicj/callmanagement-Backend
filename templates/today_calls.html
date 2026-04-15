@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Today's Calls</title>
+    <style>
+        body { font-family: Arial; background: #eef2f7; }
+        h2 { text-align: center; }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📅 Today's Calls</h2>
+
+<table>
+    <tr>
+        <th>Employee</th>
+        <th>Client</th>
+        <th>Time</th>
+        <th>Status</th>
+    </tr>
+
+    {% for call in calls %}
+    <tr>
+        <td>{{ call.user.username }}</td>
+        <td>{{ call.client_name }}</td>
+        <td>{{ call.created_at|time:"H:i" }}</td>
+        <td>{{ call.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No calls today</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
